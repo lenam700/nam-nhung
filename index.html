@@ -300,9 +300,9 @@ html{scroll-snap-type:y proximity}
 /* album: 2 hàng ảnh tự trượt ngang */
 #album .wrap{max-width:none;padding:0}
 #album .center{padding:0 20px}
-.gal{columns:auto;display:flex;gap:16px;overflow-x:auto;margin-top:3svh;padding:6px 0 10px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.gal{columns:auto;display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--rows,2),var(--gh,25svh));grid-auto-columns:var(--gh,25svh);gap:12px;overflow-x:auto;margin-top:3svh;padding:6px 0 10px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 .gal::-webkit-scrollbar{display:none}
-.gal button{flex:0 0 auto;height:var(--gh,54svh);width:auto;aspect-ratio:var(--ar);margin:0}
+.gal button{width:100%;height:100%;margin:0}
 .gal img{height:100%;width:100%;object-fit:cover}
 .jhead>div:first-child{flex:1 1 420px;min-width:0}
 /* điện thoại */
@@ -363,7 +363,7 @@ html{scroll-snap-type:y proximity}
  .card dl{margin:1.4svh 0;gap:.8svh 14px}
  .card dt{font-size:13px}
  .card dd{font-size:clamp(13px,2.1svh,15px)}
- .gal{--gh:50svh;gap:10px}
+ .gal{--rows:3;--gh:min(19svh,31vw);gap:8px}
  .jhead{display:block}
  .jhead .arrows{margin-top:1.2svh}
  .scrolldown{display:none}
