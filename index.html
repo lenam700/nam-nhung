@@ -235,6 +235,142 @@ footer .n .mr{color:var(--gold)}
 .duo .orn b{font-family:"Great Vibes",cursive;font-weight:400;font-size:.62em;width:1.5em;height:1.5em;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;background:rgba(248,242,231,.7);box-shadow:0 0 0 4px rgba(248,242,231,.5),0 0 0 5px rgba(169,134,87,.35);line-height:1;padding-top:.12em}
 .person h3 .nm{font-size:1.4em}
 footer .n .nm{font-size:1.5em}
+
+/* ===== FIT: mỗi phần vừa 1 màn hình (PC ≥1366 và điện thoại) ===== */
+html{scroll-snap-type:y proximity}
+.hero,.sec,.rsvp{scroll-snap-align:start}
+.sec{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:calc(66px + 1.5svh) 0 3svh;box-sizing:border-box}
+.sec.rsvpband{min-height:0;padding:7svh 0}
+.sec>.wrap{width:100%;box-sizing:border-box;min-width:0}
+.title{font-size:clamp(30px,min(5.2vw,7svh),60px)}
+.orn{margin:1.2svh auto}
+.lead{font-size:clamp(15px,2.4svh,18px)}
+.center .lead{margin-top:1.2svh}
+/* hero */
+.hero{padding:76px clamp(18px,6vw,90px) 9svh}
+.hero .box{padding:1svh 10px}
+.hero h1{font-size:clamp(36px,min(6.6vw,9.5svh),96px);margin:1svh 0 .5svh}
+.hero .dl{margin-top:1.2svh}
+.hero .dl b{font-size:clamp(40px,8svh,76px)}
+.hero .lunar{margin-top:.8svh}
+.hero .btn{margin-top:2svh}
+.hero .cover{width:min(100%,460px,58svh)}
+/* save the date */
+.sd .frame{max-height:66svh;width:auto;max-width:100%;margin:0 auto}
+.datebox{margin:1.4svh 0 0}
+.datebox b{font-size:clamp(54px,min(10vw,13svh),120px)}
+.sd .yr{font-size:clamp(16px,2.8svh,22px)}
+.facts{margin:1.6svh 0;gap:10px}
+.facts div{padding:1.1svh 14px}
+.facts strong{font-size:clamp(17px,3svh,22px)}
+.cd{margin:0 0 1.8svh}
+.cd div{padding:1.2svh 6px}
+.cd b{font-size:clamp(24px,min(4vw,6svh),44px)}
+/* rsvp band */
+.rsvpband .in{padding:clamp(24px,5svh,64px) clamp(20px,5vw,60px)}
+.rsvpband p{margin:1.5svh auto 2.5svh}
+/* couple */
+.cp{margin-top:3svh}
+.person .frame{width:auto;height:min(36svh,46vw);max-width:100%;margin:0 auto 1.4svh}
+.person h3{font-size:clamp(26px,min(4.4vw,6.5svh),52px);margin:0 0 .8svh}
+.person p{font-size:clamp(13px,2.2svh,16px)}
+.person .role{font-size:clamp(14px,2.4svh,17px)}
+/* journey */
+.journey .lead{max-width:none;font-size:clamp(14px,2.3svh,17px);margin-top:1svh}
+.jhead{align-items:flex-end}
+.strip{margin-top:3svh;padding-bottom:0}
+.strip figure{flex:0 0 calc(min(38svh,420px)*.75)}
+.strip figcaption{font-size:clamp(14px,2.5svh,19px);margin-top:1svh}
+/* wish */
+.wish .q{font-size:clamp(19px,min(3.2vw,4.4svh),38px)}
+.wish .sign{margin-top:1.4svh}
+.vals{margin-top:4svh;gap:14px}
+.vals div{padding:2.4svh 22px}
+.vals h3{font-size:clamp(19px,3.6svh,28px);margin-bottom:.8svh}
+.vals p{font-size:clamp(13px,2.2svh,16px)}
+/* ceremony */
+.cer .frame{height:76svh;width:auto;max-width:100%;margin:0 auto}
+.card{margin-top:2svh;padding:clamp(16px,3.5svh,48px)}
+.card .time{font-size:clamp(40px,min(7vw,10svh),84px)}
+.card dl{margin:2svh 0;gap:1.2svh 22px}
+.card dd{font-size:clamp(14px,2.4svh,17px)}
+/* dress */
+.sw{margin-top:4svh}
+.sw i{max-width:min(110px,15svh)}
+/* album: 2 hàng ảnh tự trượt ngang */
+#album .wrap{max-width:none;padding:0}
+#album .center{padding:0 20px}
+.gal{columns:auto;display:flex;gap:16px;overflow-x:auto;margin-top:3svh;padding:6px 0 10px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.gal::-webkit-scrollbar{display:none}
+.gal button{flex:0 0 auto;height:var(--gh,54svh);width:auto;aspect-ratio:var(--ar);margin:0}
+.gal img{height:100%;width:100%;object-fit:cover}
+.jhead>div:first-child{flex:1 1 420px;min-width:0}
+/* điện thoại */
+@media(max-width:900px){
+ .hero{padding:66px 18px 4svh;gap:1.6svh;align-content:center}
+ .hero .cover{width:min(60%,21svh)}
+ .hero .arch{padding:6px}
+}
+@media(max-width:720px){
+ .sec{padding:calc(62px + 1svh) 0 2.5svh}
+ .eyebrow{font-size:clamp(15px,2.4svh,19px)}
+ .title{font-size:clamp(26px,4.6svh,40px)}
+ .hero h1{font-size:clamp(30px,6.4svh,56px)}
+ .hero .inv{font-size:clamp(14px,2.3svh,18px)}
+ .hero .dl b{font-size:clamp(36px,6.5svh,56px)}
+ .hero .dl span{font-size:clamp(12px,2svh,16px);min-width:5em}
+ .hero .lunar{font-size:clamp(13px,2.1svh,16px)}
+ .hero .btn{min-height:44px}
+ .sd{gap:2svh}
+ .sd .frame{max-height:21svh}
+ .datebox{margin-top:1svh}
+ .datebox b{font-size:clamp(40px,7.5svh,72px)}
+ .datebox .side{font-size:clamp(12px,2.1svh,16px)}
+ .facts{margin:1.2svh 0;gap:8px}
+ .sd .title{font-size:clamp(24px,4.2svh,36px)}
+ .sd .orn{margin:.6svh auto}
+ .sd .yr{font-size:14px}
+ .facts div{padding:.9svh 8px}
+ .facts small{font-size:12px}
+ .facts strong{font-size:clamp(15px,2.5svh,19px)}
+ .cd{gap:6px;margin-bottom:1.6svh}
+ .cd div{padding:.8svh 4px}
+ .cd b{font-size:clamp(20px,4.2svh,32px)}
+ .cd span{font-size:12px}
+ .btn{min-height:44px;padding:0 20px;font-size:14px}
+ .cp{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;margin-top:2svh;align-items:start}
+ .cp .and{font-size:clamp(36px,7svh,56px);margin:16svh 0 0}
+ .person .frame{height:auto;width:100%;max-width:none;margin:0 0 1.2svh}
+ .person h3{font-size:clamp(22px,4.4svh,34px)}
+ .person h3 .mr{display:block;font-size:.5em}
+ .person p{font-size:clamp(12px,1.9svh,14px);line-height:1.45}
+ .journey .lead{font-size:clamp(13px,2svh,15px);line-height:1.5}
+ .arrows button{width:42px;height:42px}
+ .jhead{gap:1.5svh}
+ .strip{gap:16px;margin-top:2svh}
+ .strip figure{flex-basis:calc(min(33svh,380px)*.75)}
+ .strip figcaption{font-size:13px}
+ .journey .title{font-size:clamp(24px,4.2svh,36px)}
+ .wish .q{font-size:clamp(17px,3svh,24px)}
+ .vals{grid-template-columns:minmax(0,1fr);margin-top:2.4svh;gap:8px}
+ .vals div{padding:1.3svh 14px}
+ .vals h3{font-size:clamp(17px,2.8svh,22px);margin-bottom:.3svh}
+ .vals p{font-size:clamp(12px,1.9svh,14px);line-height:1.45}
+ .cer{gap:1.5svh}
+ .cer .frame{height:auto;width:100%;aspect-ratio:16/10;max-height:25svh}
+ .card{margin-top:1.4svh;padding:2svh 14px;outline-offset:4px}
+ .card .time{font-size:clamp(36px,7svh,56px)}
+ .card dl{margin:1.4svh 0;gap:.8svh 14px}
+ .card dt{font-size:13px}
+ .card dd{font-size:clamp(13px,2.1svh,15px)}
+ .gal{--gh:50svh;gap:10px}
+ .jhead{display:block}
+ .jhead .arrows{margin-top:1.2svh}
+ .scrolldown{display:none}
+ .gal button{border-radius:8px}
+ .rsvp .in{padding:60px 20px}
+ .rsvp p{font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -462,26 +598,30 @@ footer .n .nm{font-size:1.5em}
 
   const J=[['j1','Dưới thác nước trong vòm kính'],['j2','Cây cầu lung linh về đêm'],['j3','Những chuyến đi rộn ràng'],['j4','Cùng bước qua từng bậc thang'],['bride','Khoảnh khắc bình yên'],['j6','Bên mặt hồ lộng gió']];
   $('strip').innerHTML=J.map(([f,c])=>`<figure><div class="frame"><img src="p/${f}.jpg" alt="${c}" loading="lazy"></div><figcaption>${c}</figcaption></figure>`).join('');
-  const strip=$('strip');
-  strip.innerHTML+=strip.innerHTML; /* nhân đôi để trượt vòng liên tục */
-  [...strip.children].slice(J.length).forEach(f=>f.setAttribute('aria-hidden','true'));
-  let pos=0,hold=0,last=0;const SPEED=28; /* px mỗi giây */
-  const half=()=>strip.scrollWidth/2;
-  const pause=ms=>{hold=performance.now()+ms;pos=strip.scrollLeft};
-  function glide(t){const dt=last?Math.min(t-last,60):0;last=t;
-    if(t>hold&&!strip.matches(':hover')){pos+=SPEED*dt/1000;if(pos>=half())pos-=half();strip.scrollLeft=pos}
-    else if(strip.scrollLeft>=half()){strip.scrollLeft-=half()}
-    requestAnimationFrame(glide)}
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(glide);
-  ['pointerdown','touchstart','wheel'].forEach(e=>strip.addEventListener(e,()=>pause(3000),{passive:true}));
-  strip.addEventListener('scroll',()=>{if(performance.now()<hold)pos=strip.scrollLeft},{passive:true});
-  const step=d=>{pause(2500);let x=strip.scrollLeft;if(d<0&&x<10){x+=half();strip.scrollLeft=x}
-    strip.scrollTo({left:x+d*(strip.firstElementChild.offsetWidth+26),behavior:'smooth'})};
+  /* trượt vòng liên tục, dừng khi chạm/rê chuột */
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function glider(el,speed,n){
+    el.innerHTML+=el.innerHTML;[...el.children].slice(n).forEach(c=>c.setAttribute('aria-hidden','true'));
+    let pos=0,hold=0,last=0;const half=()=>el.scrollWidth/2;
+    const pause=ms=>{hold=performance.now()+ms;pos=el.scrollLeft};
+    function f(t){const dt=last?Math.min(t-last,60):0;last=t;
+      if(t>hold&&!el.matches(':hover')){pos+=speed*dt/1000;if(pos>=half())pos-=half();el.scrollLeft=pos}
+      else if(el.scrollLeft>=half())el.scrollLeft-=half();
+      requestAnimationFrame(f)}
+    if(!RM)requestAnimationFrame(f);
+    ['pointerdown','touchstart','wheel'].forEach(e=>el.addEventListener(e,()=>pause(3000),{passive:true}));
+    el.addEventListener('scroll',()=>{if(performance.now()<hold)pos=el.scrollLeft},{passive:true});
+    return d=>{pause(2500);let x=el.scrollLeft;if(d<0&&x<10){x+=half();el.scrollLeft=x}
+      const c=el.firstElementChild;el.scrollTo({left:x+d*(c.offsetWidth+parseFloat(getComputedStyle(el).columnGap||0)),behavior:'smooth'})};
+  }
+  const step=glider($('strip'),28,J.length);
   $('pv').addEventListener('click',()=>step(-1));$('nx').addEventListener('click',()=>step(1));
 
   const G=Array.from({length:18},(_,i)=>'g'+pad(i+1));
+  const GS=[[640,480],[640,640],[480,640],[640,529],[640,479],[640,480],[531,640],[480,640],[640,480],[640,480],[640,480],[640,480],[640,480],[470,640],[640,480],[640,515],[442,640],[477,640]];
   const OR=["20% 30%", "80% 20%", "30% 80%", "70% 70%", "50% 40%"];
-  $('gal').innerHTML=G.map((f,i)=>`<button class="gi" style="--d:${(i*.09).toFixed(2)}s;--r:${i%2?1.2:-1.2}deg;--o:${OR[i%5]};--k:-${(i*2.3)%16}s" data-i="${i}" aria-label="Xem ảnh ${i+1}"><img src="p/${f}_s.jpg" alt="Khoảnh khắc ${i+1}" loading="lazy"></button>`).join('');
+  $('gal').innerHTML=G.map((f,i)=>`<button class="gi" style="--ar:${GS[i][0]}/${GS[i][1]};--d:${(i*.09).toFixed(2)}s;--r:${i%2?1.2:-1.2}deg;--o:${OR[i%5]};--k:-${(i*2.3)%16}s" data-i="${i}" aria-label="Xem ảnh ${i+1}"><img src="p/${f}_s.jpg" width="${GS[i][0]}" height="${GS[i][1]}" alt="Khoảnh khắc ${i+1}" loading="lazy"></button>`).join('');
+  glider($('gal'),24,G.length);
   let cur=0;const lb=$('lb'),lbi=$('lbi');
   const show=i=>{cur=(i+G.length)%G.length;lbi.src=`p/${G[cur]}.jpg`;$('lbc').textContent=`${cur+1} / ${G.length}`};
   $('gal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show(+b.dataset.i);lb.classList.add('on');$('lbx').focus()});
