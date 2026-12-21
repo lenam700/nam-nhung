@@ -757,7 +757,7 @@ html{scroll-snap-type:y proximity}
 <script>
 (function(){
  var a=document.getElementById('bgm'),b=document.getElementById('mus'),off=false,want=false,EV=['pointerdown','touchstart','keydown','scroll','wheel'];
- a.volume=.35;
+ a.volume=.6;
  function rm(){EV.forEach(function(e){removeEventListener(e,first,true);removeEventListener(e,first)})}
  function play(){want=true;a.play().then(function(){if(want){b.classList.add('on');rm()}else a.pause()}).catch(function(){want=false})}
  function first(e){if(e&&e.type=='scroll'&&e.target!==document)return;if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;if(want||off||(e&&e.target&&e.target.closest&&e.target.closest('#mus')))return;play()}
