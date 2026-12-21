@@ -363,7 +363,7 @@ html{scroll-snap-type:y proximity}
  .card dl{margin:1.4svh 0;gap:.8svh 14px}
  .card dt{font-size:13px}
  .card dd{font-size:clamp(13px,2.1svh,15px)}
- .gal{--rows:3;--gh:min(19svh,31vw);gap:8px}
+ .gal{--rows:2;--gh:min(25svh,44vw);gap:8px}
  .jhead{display:block}
  .jhead .arrows{margin-top:1.2svh}
  .scrolldown{display:none}
@@ -490,7 +490,7 @@ html{scroll-snap-type:y proximity}
       <div>
         <div class="eyebrow">Hành trình yêu thương</div>
         <h2 class="title">Cùng nhau <i>đi qua những miền thương nhớ</i></h2>
-        <p class="lead">Có những miền đất chỉ thật sự đẹp khi được ngắm cùng người mình thương. Mr. Nam và Ms. Nhung đã cùng nhau đi qua những con phố lên đèn, những khu vườn ngập nắng và cả những buổi chiều bình yên không cần nói thành lời. Mỗi bức ảnh là một trang kỷ niệm, và giờ đây, hai người cùng nhau viết tiếp chương đẹp nhất của cuộc đời.</p>
+        <p class="lead">Từ những ngày đầu bỡ ngỡ đến khi cùng khoác lên mình lễ phục cưới, Mr. Nam và Ms. Nhung đã cùng nhau đi qua biết bao khoảnh khắc đáng nhớ: những nụ cười rạng rỡ, những bất ngờ ngọt ngào và cả những phút giây tinh nghịch chỉ hai người thấu hiểu. Mỗi bức ảnh là một trang kỷ niệm, và giờ đây, hai người cùng nhau viết tiếp chương đẹp nhất của cuộc đời.</p>
       </div>
       <div class="arrows"><button id="pv" aria-label="Ảnh trước">←</button><button id="nx" aria-label="Ảnh sau">→</button></div>
     </div>
@@ -634,8 +634,8 @@ html{scroll-snap-type:y proximity}
   const step=glider($('strip'),28,J.length);
   $('pv').addEventListener('click',()=>step(-1));$('nx').addEventListener('click',()=>step(1));
 
-  const G=Array.from({length:18},(_,i)=>'g'+pad(i+1));
-  const GS=[[640,480],[640,640],[480,640],[640,529],[640,479],[640,480],[531,640],[480,640],[640,480],[640,480],[640,480],[640,480],[640,480],[470,640],[640,480],[640,515],[442,640],[477,640]];
+  const G=Array.from({length:22},(_,i)=>'g'+pad(i+1));
+  const GS=[[640,480],[640,640],[480,640],[640,529],[640,479],[640,480],[531,640],[480,640],[640,480],[640,480],[640,480],[640,480],[640,480],[470,640],[640,480],[640,515],[442,640],[477,640],[416,640],[427,640],[427,640],[426,640]];
   const OR=["20% 30%", "80% 20%", "30% 80%", "70% 70%", "50% 40%"];
   $('gal').innerHTML=G.map((f,i)=>`<button class="gi" style="--ar:${GS[i][0]}/${GS[i][1]};--d:${(i*.09).toFixed(2)}s;--r:${i%2?1.2:-1.2}deg;--o:${OR[i%5]};--k:-${(i*2.3)%16}s" data-i="${i}" aria-label="Xem ảnh ${i+1}"><img src="p/${f}_s.jpg" width="${GS[i][0]}" height="${GS[i][1]}" alt="Khoảnh khắc ${i+1}" loading="lazy"></button>`).join('');
   glider($('gal'),24,G.length);
