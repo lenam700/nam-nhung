@@ -393,6 +393,10 @@ html{scroll-snap-type:y proximity}
 
 /* ảnh đã thay nền giấy: mép dưới và hai bên tan dần vào nền */
 .sd .frame.blend img,.person .frame,.person .frame.gm{--m1:linear-gradient(180deg,transparent 0,#000 3%,#000 82%,transparent 100%);--m2:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
+
+/* ảnh tách nền trong suốt: không làm mờ */
+.sd .frame.blend img,.person .frame,.person .frame.gm{-webkit-mask-image:none;mask-image:none}
+.person:hover .frame img{transform:none}
 </style>
 </head>
 <body>
@@ -430,7 +434,7 @@ html{scroll-snap-type:y proximity}
 
 <section class="sec" id="ngay-cuoi">
   <div class="wrap sd">
-    <div class="frame blend rv"><img src="p/n-sd-paper.jpg" alt="Mr. Nam và Ms. Nhung" loading="lazy"></div>
+    <div class="frame blend rv"><img src="p/n-sd-cut.webp" alt="Mr. Nam và Ms. Nhung" loading="lazy"></div>
     <div class="rv center">
       <div class="eyebrow">Hãy lưu lại ngày vui</div>
       <h2 class="title">Ngày chúng tôi <i>về chung một nhà</i></h2>
@@ -475,14 +479,14 @@ html{scroll-snap-type:y proximity}
     </div>
     <div class="cp">
       <div class="person rv">
-        <div class="frame"><img src="p/n-groom-paper.jpg" alt="Chú rể Mr. Nam" loading="lazy"></div>
+        <div class="frame"><img src="p/n-groom-cut.webp" alt="Chú rể Mr. Nam" loading="lazy"></div>
         <div class="role">Chú rể</div>
         <h3><span class="mr">Mr.</span> <span class="nm">Nam</span></h3>
         <p>Người sẽ nắm tay Ms. Nhung đi qua những năm tháng phía trước.</p>
       </div>
       <div class="and" aria-hidden="true">&amp;</div>
       <div class="person rv">
-        <div class="frame"><img src="p/n-bride-paper.jpg" alt="Cô dâu Ms. Nhung" loading="lazy"></div>
+        <div class="frame"><img src="p/n-bride-cut.webp" alt="Cô dâu Ms. Nhung" loading="lazy"></div>
         <div class="role">Cô dâu</div>
         <h3><span class="mr">Ms.</span> <span class="nm">Nhung</span></h3>
         <p>Người sẽ cùng Mr. Nam vun đắp một mái ấm bình yên.</p>
