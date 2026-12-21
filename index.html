@@ -386,6 +386,10 @@ html{scroll-snap-type:y proximity}
 .strip.fit{justify-content:center;-webkit-mask-image:none;mask-image:none}
 .strip.fit>[aria-hidden]{display:none}
 .journey .arrows.off{visibility:hidden}
+
+/* viền mờ nhẹ cho bộ ảnh đã làm nét */
+.sd .frame.blend img,.person .frame,.person .frame.gm,.cer .frame{--m1:linear-gradient(180deg,transparent 0,#000 4%,#000 95%,transparent 100%);--m2:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%)}
+.cer .frame{-webkit-mask-image:var(--m1),var(--m2);mask-image:var(--m1),var(--m2)}
 </style>
 </head>
 <body>
