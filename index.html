@@ -487,6 +487,43 @@ html{scroll-snap-type:y proximity}
 @keyframes tipb{50%{transform:translateY(-4px)}}
 .mustip::after{content:"";position:absolute;left:18px;bottom:-5px;border:6px solid transparent;border-bottom:0;border-top-color:rgba(91,26,40,.88)}
 @media(max-width:600px){.mustip{left:10px;bottom:62px;font-size:12px;padding:7px 12px}}
+
+/* trượt ảnh bằng transform */
+.strip,.gal{overflow:hidden!important;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.strip>.trk{display:flex;gap:inherit;width:max-content;will-change:transform}
+.gal>.trk{display:grid;grid-auto-flow:column;grid-template-rows:inherit;grid-auto-columns:inherit;gap:inherit;width:max-content;will-change:transform}
+.strip.fit [aria-hidden]{display:none}
+.strip img,.gal img{-webkit-user-drag:none;pointer-events:none}
+.gal img{animation:none!important}
+@media(max-width:720px){html{scroll-snap-type:none}#hon-le .card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(248,242,231,.9)!important}}
+
+/* giờ cưới nổi bật */
+.when{position:relative;margin:1.2svh auto 1.2svh;max-width:520px;padding:1.6svh 18px 1.4svh;text-align:center;color:#fff;background:linear-gradient(135deg,#8a3b22,#6e2a16);border:1px solid var(--wine);outline:1px solid var(--gold2);outline-offset:-6px;box-shadow:0 12px 30px rgba(110,42,22,.35);animation:whenglow 3s ease-in-out infinite}
+.when small{display:block;font:italic 15px/1.2 "Lora",serif;color:var(--gold2);letter-spacing:.06em}
+.when strong{display:block;font:500 clamp(34px,6.4svh,58px)/1.1 "Playfair Display",serif;letter-spacing:.04em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.when span{display:block;margin-top:.6svh;font-size:clamp(13px,1.9svh,16px);color:#f3e3c4}
+@keyframes whenglow{50%{box-shadow:0 12px 36px rgba(110,42,22,.5),0 0 0 6px rgba(220,195,148,.25)}}
+.sd .datebox b{color:var(--wine);text-shadow:0 4px 18px rgba(138,59,34,.25)}
+.sd .datebox .side{font-weight:600;color:var(--wine)}
+.cd div{background:var(--paper);color:var(--wine);border-color:var(--line);outline-color:var(--gold2)}
+.cd span{color:var(--soft)}
+/* nút bản đồ nổi bật */
+.btn.mapbtn{position:relative;background:var(--wine);color:#fff;border:1px solid var(--wine);box-shadow:0 10px 26px rgba(110,42,22,.35)}
+.btn.mapbtn:hover{background:#6e2a16;color:#fff}
+.btn.mapbtn .pin{flex:0 0 auto;animation:pinb 1.4s ease-in-out infinite}
+.btn.mapbtn::after{content:"";position:absolute;inset:-1px;border:2px solid var(--wine);animation:ring 2s ease-out infinite;pointer-events:none}
+@keyframes pinb{50%{transform:translateY(-3px)}}
+@keyframes ring{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(1.12,1.35)}}
+.btn.mapbtn.big{min-height:58px;font-size:17px;padding:0 34px}
+/* bản đồ cuối trang */
+.mapsec{background:var(--paper)}
+.mapsec .addr{margin:1.4svh 0 2svh;font-size:clamp(15px,2.2svh,18px);color:var(--soft)}
+.mapsec .addr b{color:var(--wine);font-family:"Playfair Display",serif;font-weight:500;font-size:1.15em}
+.mapbox{max-width:900px;margin:0 auto;height:min(38svh,420px);border:1px solid var(--line);outline:1px solid var(--gold2);outline-offset:6px;box-shadow:0 16px 40px rgba(70,45,25,.2);overflow:hidden;background:#eee}
+.mapbox iframe{width:100%;height:100%;border:0;display:block}
+.mapsec .btns{margin-top:3svh;justify-content:center}
+@media(max-width:720px){.when{margin:1.2svh auto;padding:1.1svh 12px}.when small{font-size:12px}.when span{font-size:12px}.mapbox{height:36svh;outline-offset:4px}.mapsec .addr{margin:.8svh 0 1.4svh}.mapsec .btns{margin-top:2svh}.when strong{font-size:clamp(30px,5.6svh,48px)}.sd .cd b{font-size:clamp(18px,3.6svh,28px)}.sd .cd div{padding:.5svh 4px}.sd .cd span{font-size:11px}.btn.mapbtn.big{min-height:50px;font-size:15px;padding:0 22px}#ban-do{padding-bottom:64px}}
+@media(max-width:720px) and (max-height:660px){.strip figure{flex-basis:calc(30svh*.75)}}
 </style>
 </head>
 <body>
@@ -504,6 +541,7 @@ html{scroll-snap-type:y proximity}
     <a href="#hanh-trinh">Hành trình</a>
     <a href="#hon-le">Hôn lễ</a>
     <a href="#album">Album</a>
+    <a href="#ban-do">Bản đồ</a>
     <a class="cta" href="#xac-nhan">Xác nhận tham dự</a>
   </div>
   <button id="menuBtn" aria-label="Mở menu">☰</button>
@@ -526,15 +564,11 @@ html{scroll-snap-type:y proximity}
   <div class="wrap sd">
     <div class="frame blend rv"><img src="p/n-sd-cut2.webp" alt="Mr. Nam và Ms. Nhung" loading="lazy"></div>
     <div class="rv center">
-      <div class="eyebrow">Hãy lưu lại ngày vui</div>
       <h2 class="title">Ngày chúng tôi <i>về chung một nhà</i></h2>
       <svg class="orn"><use href="#orn"/></svg>
       <div class="datebox"><span class="side">CHỦ NHẬT</span><b>17</b><span class="side">THÁNG 01</span></div>
       <div class="yr">2027</div>
-      <div class="facts">
-        <div><small>Giờ lành</small><strong>9 giờ 05 phút</strong></div>
-        <div><small>Âm lịch</small><strong>Mùng 10 tháng Chạp</strong></div>
-      </div>
+      <div class="when"><small>Giờ lành</small><strong>9 giờ 05</strong><span>Mùng 10 tháng Chạp năm Bính Ngọ</span></div>
       <div class="cd">
         <div><b id="d">–</b><span>Ngày</span></div>
         <div><b id="h">–</b><span>Giờ</span></div>
@@ -631,7 +665,7 @@ html{scroll-snap-type:y proximity}
           <dt>Địa điểm</dt><dd><b>Tư gia nhà trai</b><br>Phố Xuân Minh, phường Hạc Thành, tỉnh Thanh Hóa</dd>
         </dl>
         <div class="btns">
-          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=19.818592071533203,105.80890655517578">Xem bản đồ</a>
+          <a class="btn mapbtn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=19.818592071533203,105.80890655517578"><svg class="pin" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Xem bản đồ</a>
           <a class="btn gold" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSfOWorchKy01y-G1stkGA5Uf04VDO3eY4-QlbSR6hD4gtTMEA/viewform">Xác nhận tham dự</a>
         </div>
       </div>
@@ -676,6 +710,17 @@ html{scroll-snap-type:y proximity}
   </div>
 </section>
 
+<section class="sec mapsec" id="ban-do">
+  <div class="wrap center rv">
+    <div class="eyebrow">Bản đồ</div>
+    <h2 class="title">Đường về <i>nhà chú rể</i></h2>
+    <svg class="orn"><use href="#orn"/></svg>
+    <p class="addr"><b>Tư gia nhà trai</b><br>Phố Xuân Minh, phường Hạc Thành, tỉnh Thanh Hóa</p>
+    <div class="mapbox"><iframe title="Bản đồ nhà chú rể" src="https://maps.google.com/maps?q=19.818592071533203,105.80890655517578&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+    <div class="btns"><a class="btn mapbtn big" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=19.818592071533203,105.80890655517578"><svg class="pin" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Mở Google Maps chỉ đường</a></div>
+  </div>
+</section>
+
 <footer>
   <div class="n"><span class="mr">Mr.</span> <span class="nm">Nam</span> &amp; <span class="mr">Ms.</span> <span class="nm">Nhung</span></div>
   Chủ nhật, 17 · 01 · 2027<br>Cảm ơn quý vị đã là một phần trong câu chuyện của chúng tôi.
@@ -717,20 +762,37 @@ html{scroll-snap-type:y proximity}
   /* trượt vòng liên tục, dừng khi chạm/rê chuột */
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function glider(el,speed,n){
-    el.innerHTML+=el.innerHTML;[...el.children].slice(n).forEach(c=>c.setAttribute('aria-hidden','true'));
-    let pos=0,hold=0,last=0;const half=()=>el.scrollWidth/2;
-    const pause=ms=>{hold=performance.now()+ms;pos=el.scrollLeft};
+    /* chạy bằng transform (GPU), không ghi scrollLeft mỗi khung hình -> mượt trên điện thoại */
+    const trk=document.createElement('div');trk.className='trk';
+    while(el.firstChild)trk.appendChild(el.firstChild);el.appendChild(trk);
+    trk.innerHTML+=trk.innerHTML;[...trk.children].slice(n).forEach(c=>c.setAttribute('aria-hidden','true'));
+    let pos=0,hold=0,last=0,vis=false,run=false,anim=null,drag=null,moved=false,half=1;
+    const measure=()=>{half=trk.children[n].offsetLeft-trk.children[0].offsetLeft||1};
+    const wrap=()=>{pos%=half;if(pos<0)pos+=half};
+    const draw=()=>{trk.style.transform=`translate3d(${-pos}px,0,0)`};
+    const fit=()=>{el.classList.remove('fit');measure();const on=half<=el.clientWidth+2;el.classList.toggle('fit',on);if(on){pos=0;draw()}return on};
     function f(t){const dt=last?Math.min(t-last,60):0;last=t;
-      if(t>hold&&!el.matches(':hover')&&!el.classList.contains('fit')){pos+=speed*dt/1000;if(pos>=half())pos-=half();el.scrollLeft=pos}
-      else if(el.scrollLeft>=half())el.scrollLeft-=half();
-      requestAnimationFrame(f)}
-    const fit=()=>{el.classList.remove('fit');const c=el.children,on=c[n].offsetLeft-c[0].offsetLeft<=el.clientWidth+2;el.classList.toggle('fit',on);if(on)el.scrollLeft=0;return on};
-    if(el.id==='strip'){const chk=()=>{const on=fit();$('pv').parentNode.classList.toggle('off',on)};chk();addEventListener('resize',chk)}
-    if(!RM)requestAnimationFrame(f);
-    ['pointerdown','touchstart','wheel'].forEach(e=>el.addEventListener(e,()=>pause(3000),{passive:true}));
-    el.addEventListener('scroll',()=>{if(performance.now()<hold)pos=el.scrollLeft},{passive:true});
-    return d=>{pause(2500);let x=el.scrollLeft;if(d<0&&x<10){x+=half();el.scrollLeft=x}
-      const c=el.firstElementChild;el.scrollTo({left:x+d*(c.offsetWidth+parseFloat(getComputedStyle(el).columnGap||0)),behavior:'smooth'})};
+      if(anim){const k=Math.min((t-anim.t0)/550,1),e=1-Math.pow(1-k,3);pos=anim.a+(anim.b-anim.a)*e;if(k>=1)anim=null}
+      else if(!drag&&t>hold&&!hov&&!el.classList.contains('fit'))pos+=speed*dt/1000;
+      wrap();draw();
+      if(vis&&!document.hidden){requestAnimationFrame(f)}else{run=false;last=0}}
+    const go=()=>{if(!run&&vis&&!RM){run=true;last=0;requestAnimationFrame(f)}};
+    let hov=false;el.addEventListener('mouseenter',()=>hov=true);el.addEventListener('mouseleave',()=>hov=false);
+    new IntersectionObserver(es=>{vis=es[0].isIntersecting;go()}).observe(el);
+    document.addEventListener('visibilitychange',go);
+    const chk=()=>{const on=fit();if(el.id==='strip')$('pv').parentNode.classList.toggle('off',on)};
+    chk();addEventListener('resize',chk);addEventListener('load',chk);
+    el.addEventListener('pointerdown',e=>{if(el.classList.contains('fit'))return;anim=null;drag={x:e.clientX,y:e.clientY,p:pos,id:e.pointerId,h:null};moved=false});
+    el.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+      if(drag.h===null&&(Math.abs(dx)>6||Math.abs(dy)>6)){drag.h=Math.abs(dx)>Math.abs(dy);if(drag.h){moved=true;try{el.setPointerCapture(e.pointerId)}catch(_){}}else{drag=null;return}}
+      if(drag.h){pos=drag.p-dx;wrap();draw();go()}});
+    const up=()=>{if(drag){drag=null;hold=performance.now()+2500}};
+    el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+    el.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+    el.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){pos+=e.deltaX;hold=performance.now()+2500;go()}},{passive:true});
+    if(RM)draw();
+    return d=>{hold=performance.now()+3000;measure();const c=trk.children[1].offsetLeft-trk.children[0].offsetLeft;
+      anim={a:pos,b:pos+d*c,t0:performance.now()};if(anim.b<0){anim.a+=half;anim.b+=half}go()};
   }
   const step=glider($('strip'),28,J.length);
   $('pv').addEventListener('click',()=>step(-1));$('nx').addEventListener('click',()=>step(1));
@@ -776,11 +838,11 @@ html{scroll-snap-type:y proximity}
 })();
 (function(){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- var c=document.getElementById('petals'),x=c.getContext('2d'),W,H,D=Math.min(devicePixelRatio||1,2),P=[];
+ var c=document.getElementById('petals'),x=c.getContext('2d'),W,H,D=innerWidth<720?1:Math.min(devicePixelRatio||1,2),P=[];
  var cols=[['#f4c7cf','#e79aa8'],['#f7d9de','#eab3bd'],['#f3e1c4','#d9b77e'],['#fbe6e9','#efbcc6']];
  function rs(){W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0)}
  rs();addEventListener('resize',rs);
- var N=W<720?11:20;
+ var N=W<720?9:18;
  function mk(top){var s=7+Math.random()*9;return{x:Math.random()*W,y:top?-20-Math.random()*H*.3:Math.random()*H,s:s,vy:.35+Math.random()*.55,ph:Math.random()*6.28,sw:.6+Math.random()*1.2,r:Math.random()*6.28,vr:(Math.random()-.5)*.03,fl:Math.random()*6.28,c:cols[Math.random()*cols.length|0]}}
  for(var i=0;i<N;i++)P.push(mk(false));
  function petal(p){var s=p.s,g=x.createLinearGradient(0,-s,0,s);g.addColorStop(0,p.c[0]);g.addColorStop(1,p.c[1]);x.fillStyle=g;x.beginPath();x.moveTo(0,-s);x.bezierCurveTo(s*.9,-s*.7,s*.75,s*.6,0,s);x.bezierCurveTo(-s*.75,s*.6,-s*.9,-s*.7,0,-s);x.fill()}
