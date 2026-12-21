@@ -371,6 +371,21 @@ html{scroll-snap-type:y proximity}
  .rsvp .in{padding:60px 20px}
  .rsvp p{font-size:16px}
 }
+
+/* bộ ảnh cưới mới */
+.hero .arch img{object-position:50% 12%}
+.sd .frame{aspect-ratio:4/5}
+.sd .frame img{object-position:50% 18%}
+.sd .frame.blend img{--m1:linear-gradient(180deg,transparent 0,#000 7%,#000 84%,transparent 100%);--m2:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+.person .frame img{object-position:50% 15%}
+.cer .frame img{object-position:50% 22%}
+.strip .frame img{object-position:50% 20%}
+@media(max-width:720px){.cer .frame img{object-position:50% 17%}}
+.person .frame{height:min(39svh,46vw)}
+@media(max-width:720px){.person .frame{height:auto}}
+.strip.fit{justify-content:center;-webkit-mask-image:none;mask-image:none}
+.strip.fit>[aria-hidden]{display:none}
+.journey .arrows.off{visibility:hidden}
 </style>
 </head>
 <body>
@@ -402,13 +417,13 @@ html{scroll-snap-type:y proximity}
     <div class="lunar">(Tức ngày mùng 10 tháng Chạp năm Bính Ngọ)</div>
     <a class="btn gold" href="#xac-nhan"><svg width="16" height="16"><use href="#heart"/></svg>Xác nhận tham dự</a>
   </div>
-  <div class="cover"><div class="arch"><img src="p/cover.jpg" alt="Mr. Nam và Ms. Nhung"></div></div>
+  <div class="cover"><div class="arch"><img src="p/n-cover.jpg" alt="Mr. Nam và Ms. Nhung"></div></div>
   <a class="scrolldown" href="#ngay-cuoi">CUỘN XUỐNG ↓</a>
 </header>
 
 <section class="sec" id="ngay-cuoi">
   <div class="wrap sd">
-    <div class="frame blend rv"><img src="p/sd2.jpg" alt="Mr. Nam và Ms. Nhung" loading="lazy"></div>
+    <div class="frame blend rv"><img src="p/n-sd.jpg" alt="Mr. Nam và Ms. Nhung" loading="lazy"></div>
     <div class="rv center">
       <div class="eyebrow">Hãy lưu lại ngày vui</div>
       <h2 class="title">Ngày chúng tôi <i>về chung một nhà</i></h2>
@@ -453,14 +468,14 @@ html{scroll-snap-type:y proximity}
     </div>
     <div class="cp">
       <div class="person rv">
-        <div class="frame gm"><img src="p/groom.jpg" alt="Chú rể Mr. Nam" loading="lazy"></div>
+        <div class="frame"><img src="p/n-groom.jpg" alt="Chú rể Mr. Nam" loading="lazy"></div>
         <div class="role">Chú rể</div>
         <h3><span class="mr">Mr.</span> <span class="nm">Nam</span></h3>
         <p>Người sẽ nắm tay Ms. Nhung đi qua những năm tháng phía trước.</p>
       </div>
       <div class="and" aria-hidden="true">&amp;</div>
       <div class="person rv">
-        <div class="frame"><img src="p/cer.jpg" alt="Cô dâu Ms. Nhung" loading="lazy"></div>
+        <div class="frame"><img src="p/n-bride.jpg" alt="Cô dâu Ms. Nhung" loading="lazy"></div>
         <div class="role">Cô dâu</div>
         <h3><span class="mr">Ms.</span> <span class="nm">Nhung</span></h3>
         <p>Người sẽ cùng Mr. Nam vun đắp một mái ấm bình yên.</p>
@@ -502,7 +517,7 @@ html{scroll-snap-type:y proximity}
 
 <section class="sec" id="hon-le">
   <div class="wrap cer">
-    <div class="frame rv"><img src="p/j5.jpg" alt="Mr. Nam và Ms. Nhung" loading="lazy"></div>
+    <div class="frame rv"><img src="p/n-cer.jpg" alt="Mr. Nam và Ms. Nhung" loading="lazy"></div>
     <div class="rv center">
       <div class="eyebrow">Hôn lễ</div>
       <h2 class="title">Lễ <i>Thành Hôn</i></h2>
@@ -596,7 +611,7 @@ html{scroll-snap-type:y proximity}
   };
   tick();setInterval(tick,1000);
 
-  const J=[['j1','Dưới thác nước trong vòm kính'],['j2','Cây cầu lung linh về đêm'],['j3','Những chuyến đi rộn ràng'],['j4','Cùng bước qua từng bậc thang'],['bride','Khoảnh khắc bình yên'],['j6','Bên mặt hồ lộng gió']];
+  const J=[['n-j1','Nụ cười rạng rỡ'],['n-j2','Bất ngờ ngọt ngào'],['n-j3','Tinh nghịch bên nhau'],['n-j4','Áo dài ngày chung đôi']];
   $('strip').innerHTML=J.map(([f,c])=>`<figure><div class="frame"><img src="p/${f}.jpg" alt="${c}" loading="lazy"></div><figcaption>${c}</figcaption></figure>`).join('');
   /* trượt vòng liên tục, dừng khi chạm/rê chuột */
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -605,9 +620,11 @@ html{scroll-snap-type:y proximity}
     let pos=0,hold=0,last=0;const half=()=>el.scrollWidth/2;
     const pause=ms=>{hold=performance.now()+ms;pos=el.scrollLeft};
     function f(t){const dt=last?Math.min(t-last,60):0;last=t;
-      if(t>hold&&!el.matches(':hover')){pos+=speed*dt/1000;if(pos>=half())pos-=half();el.scrollLeft=pos}
+      if(t>hold&&!el.matches(':hover')&&!el.classList.contains('fit')){pos+=speed*dt/1000;if(pos>=half())pos-=half();el.scrollLeft=pos}
       else if(el.scrollLeft>=half())el.scrollLeft-=half();
       requestAnimationFrame(f)}
+    const fit=()=>{el.classList.remove('fit');const c=el.children,on=c[n].offsetLeft-c[0].offsetLeft<=el.clientWidth+2;el.classList.toggle('fit',on);if(on)el.scrollLeft=0;return on};
+    if(el.id==='strip'){const chk=()=>{const on=fit();$('pv').parentNode.classList.toggle('off',on)};chk();addEventListener('resize',chk)}
     if(!RM)requestAnimationFrame(f);
     ['pointerdown','touchstart','wheel'].forEach(e=>el.addEventListener(e,()=>pause(3000),{passive:true}));
     el.addEventListener('scroll',()=>{if(performance.now()<hold)pos=el.scrollLeft},{passive:true});
