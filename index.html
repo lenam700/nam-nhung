@@ -561,7 +561,7 @@ html{scroll-snap-type:y proximity}
   <div class="box">
     <div class="inv">Trân trọng kính mời quý vị đến dự Lễ Thành Hôn của</div>
     <h1 class="duo" aria-label="Nam và Nhung"><span class="nm n1">Nam</span><span class="orn" aria-hidden="true"><i></i><b>&amp;</b><i></i></span><span class="nm n2">Nhung</span></h1>
-    <div class="dl"><span>CHỦ NHẬT</span><div class="m">THÁNG 01<b>17</b>2027</div><span>9 GIỜ 05</span></div>
+    <div class="dl"><span>CHỦ NHẬT</span><div class="m">THÁNG 01<b>17</b>2027</div><span>10 GIỜ 05</span></div>
     <div class="lunar">(Tức ngày mùng 10 tháng Chạp năm Bính Ngọ)</div>
     <a class="btn gold" href="#xac-nhan"><svg width="16" height="16"><use href="#heart"/></svg>Xác nhận tham dự</a>
   </div>
@@ -577,7 +577,7 @@ html{scroll-snap-type:y proximity}
       <svg class="orn"><use href="#orn"/></svg>
       <div class="datebox"><span class="side">CHỦ NHẬT</span><b>17</b><span class="side">THÁNG 01</span></div>
       <div class="yr">2027</div>
-      <div class="when"><small>Giờ lành</small><strong>9 giờ 05</strong><span>Mùng 10 tháng Chạp năm Bính Ngọ</span></div>
+      <div class="when"><small>Giờ lành</small><strong>10 giờ 05</strong><span>Mùng 10 tháng Chạp năm Bính Ngọ</span></div>
       <div class="cd">
         <div><b id="d">–</b><span>Ngày</span></div>
         <div><b id="h">–</b><span>Giờ</span></div>
@@ -585,7 +585,7 @@ html{scroll-snap-type:y proximity}
         <div><b id="s">–</b><span>Giây</span></div>
       </div>
       <div class="btns">
-        <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=L%E1%BB%85%20Th%C3%A0nh%20H%C3%B4n%20Mr.%20Nam%20%26%20Ms.%20Nhung&amp;dates=20270117T020500Z/20270117T020500Z&amp;details=L%E1%BB%85%20Th%C3%A0nh%20H%C3%B4n%20Mr.%20Nam%20%26%20Ms.%20Nhung%20-%209h05%20ng%C3%A0y%2017%2F01%2F2027%20(10%2F12%20%C3%A2m%20l%E1%BB%8Bch)&amp;location=Ph%E1%BB%91%20Xu%C3%A2n%20Minh%2C%20ph%C6%B0%E1%BB%9Dng%20H%E1%BA%A1c%20Th%C3%A0nh%2C%20t%E1%BB%89nh%20Thanh%20H%C3%B3a">Lưu vào lịch</a>
+        <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=L%E1%BB%85%20Th%C3%A0nh%20H%C3%B4n%20Mr.%20Nam%20%26%20Ms.%20Nhung&amp;dates=20270117T030500Z/20270117T030500Z&amp;details=L%E1%BB%85%20Th%C3%A0nh%20H%C3%B4n%20Mr.%20Nam%20%26%20Ms.%20Nhung%20-%2010h05%20ng%C3%A0y%2017%2F01%2F2027%20(10%2F12%20%C3%A2m%20l%E1%BB%8Bch)&amp;location=Ph%E1%BB%91%20Xu%C3%A2n%20Minh%2C%20ph%C6%B0%E1%BB%9Dng%20H%E1%BA%A1c%20Th%C3%A0nh%2C%20t%E1%BB%89nh%20Thanh%20H%C3%B3a">Lưu vào lịch</a>
       </div>
     </div>
   </div>
@@ -667,7 +667,7 @@ html{scroll-snap-type:y proximity}
       <h2 class="title">Lễ <i>Thành Hôn</i></h2>
       <div class="card">
         <div class="tl">Vào hồi</div>
-        <div class="time">9 giờ 05</div>
+        <div class="time">10 giờ 05</div>
         <dl>
           <dt>Ngày</dt><dd><b>Chủ nhật, 17 tháng 01 năm 2027</b></dd>
           <dt>Âm lịch</dt><dd>Mùng 10 tháng Chạp năm Bính Ngọ</dd>
@@ -758,8 +758,8 @@ html{scroll-snap-type:y proximity}
   $('menuBtn').addEventListener('click',()=>nav.classList.toggle('open'));
   $('links').addEventListener('click',e=>{if(e.target.tagName==='A')nav.classList.remove('open')});
 
-  // 17/01/2027 09:05 giờ Việt Nam (UTC+7)
-  const target=Date.UTC(2027,0,17,2,5,0);
+  // 17/01/2027 10:05 giờ Việt Nam (UTC+7)
+  const target=Date.UTC(2027,0,17,3,5,0);
   const pad=n=>String(n).padStart(2,'0');
   const tick=()=>{
     let s=Math.max(0,Math.floor((target-Date.now())/1000));
